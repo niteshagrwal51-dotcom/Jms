@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JMS Tea Stall</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3e2;--ink:#1f2d1c;--moss:#2f5d3a;--leaf:#6a994e;--deep:#18331f;--card:#fbfdf6;--line:#cfdcb8;--muted:#566649;--chai:#b8782f;--sky:#d9ebd0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121d14;--ink:#e8f1da;--card:#1b2b1e;--line:#33492f;--muted:#a9bf98;--moss:#8fc47a;--sky:#223a27}}
+:root[data-theme="dark"]{--bg:#121d14;--ink:#e8f1da;--card:#1b2b1e;--line:#33492f;--muted:#a9bf98;--moss:#8fc47a;--sky:#223a27}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind',system-ui,sans-serif;font-size:17px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.hero{position:relative;background:linear-gradient(#bfe0c4,#eaf4d6 70%);color:#18331f;text-align:center;padding:48px 20px 150px;overflow:hidden}
+.hero h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(42px,12vw,92px);line-height:1;margin:6px 0 0;color:#18331f}
+.hero p{margin:10px 0 0;font-size:19px;font-weight:600;color:#2f5d3a;position:relative;z-index:2}
+.hero h1,.cup{position:relative;z-index:2}
+.cup{display:block;margin:0 auto}
+.steam path{fill:none;stroke:#2f5d3a;stroke-width:4;stroke-linecap:round;opacity:.5;animation:rise 3s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.8s}.steam path:nth-child(3){animation-delay:1.6s}
+@keyframes rise{0%,100%{transform:translateY(5px);opacity:.15}50%{transform:translateY(-5px);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.steam path{animation:none}}
+.hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:150px;display:block}
+section{padding:36px 0 6px}
+.grp{font-family:'Baloo 2',sans-serif;font-size:23px;margin:26px 0 10px;color:var(--moss)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:28px 8px 28px 8px;overflow:hidden;text-align:center}
+.item svg{display:block;width:100%;height:auto;background:var(--sky)}
+.item b{display:block;padding:10px 8px;font-weight:600}
+h2{font-family:'Baloo 2',sans-serif;font-size:32px;margin:0 0 4px;color:var(--moss)}
+.sub{margin:0 0 18px;color:var(--muted)}
+.menu{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.menu li{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:28px 8px 28px 8px;padding:14px 18px}
+.menu div{flex:1}.menu b{font-weight:600}
+.menu small{display:block;color:var(--muted);font-size:14px}
+.menu em{font-style:normal;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;color:#fff;background:var(--moss);border-radius:20px;padding:0 14px}
+:root[data-theme="dark"] .menu em{color:#122016}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .menu em{color:#122016}}
+.cam{background:var(--card);border:2px solid var(--line);border-radius:36px 10px 36px 10px;overflow:hidden}
+.screen{position:relative;aspect-ratio:16/9;background:#0f1a11;display:flex;align-items:center;justify-content:center;color:#e8f1da;text-align:center}
+.screen video,.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.live{position:absolute;top:12px;left:12px;background:#d92b2b;color:#fff;font-weight:600;font-size:13px;padding:2px 10px;border-radius:20px;display:none;z-index:2}
+.live.on{display:block}
+.bar{padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;background:var(--moss);color:#fff;border:0;border-radius:20px 6px 20px 6px;padding:10px 20px;cursor:pointer}
+:root[data-theme="dark"] button{color:#122016}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button{color:#122016}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--chai);outline-offset:2px}
+.bar span{color:var(--muted);font-size:15px}
+.info{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.info div{background:var(--card);border:2px solid var(--line);border-radius:28px 8px 28px 8px;padding:16px 20px}
+.info h3{margin:0 0 4px;font-family:'Baloo 2',sans-serif;font-size:20px;color:var(--moss)}
+.info p{margin:0}
+footer{margin-top:44px;padding:26px 22px;text-align:center;background:var(--deep);color:#d6e8c4}
+.logins{position:relative;z-index:2;margin-top:16px}
+.logins .lb{display:inline-block;font-weight:600;background:#2f5d3a;color:#fff;border-radius:20px 6px 20px 6px;padding:10px 20px;text-decoration:none;margin:4px}
+.view{display:none;max-width:700px;margin:0 auto;padding:24px 20px 40px}
+.view.on{display:block}
+.view input{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:14px 4px 14px 4px;background:var(--card);color:var(--ink);width:100%;margin:6px 0 10px}
+.view label{font-weight:600;color:var(--muted);font-size:15px}
+.back{display:inline-block;margin-bottom:10px;color:var(--moss);font-weight:600}
+.msg{min-height:1.5em;color:#c0392b;font-weight:600;margin:6px 0}
+.msg.ok{color:var(--moss)}
+.box{background:var(--card);border:2px solid var(--line);border-radius:28px 8px 28px 8px;padding:16px 18px;margin:14px 0}
+.row{display:grid;grid-template-columns:1fr 84px auto;gap:8px;align-items:center;padding:8px 0;border-bottom:2px dotted var(--line)}
+.row input{margin:0;padding:6px 8px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{padding:2px 12px;border-radius:12px}
+.qty span{min-width:18px;text-align:center;font-weight:600}
+.total{font-family:'Baloo 2',sans-serif;font-size:28px;color:var(--moss);margin:10px 0}
+.bill{padding:10px 0;border-bottom:2px dotted var(--line)}
+.bill small{display:block;color:var(--muted)}
+.note{color:var(--muted);font-size:14px}
+.ob{display:inline-block;font-weight:600;background:#1a7f37;color:#fff;border-radius:20px 6px 20px 6px;padding:10px 20px;text-decoration:none;margin:8px 0 6px}
+.orow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:2px dotted var(--line)}
+.cin{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:14px 4px 14px 4px;background:var(--card);color:var(--ink);width:100%;margin:6px 0}
+.sm{padding:4px 12px;margin-top:6px;font-size:15px}
+:root button.dng{background:#a83a2e;color:#fff}
+@media (max-width:420px){.row{grid-template-columns:1fr 76px}.row .qty{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="cup" width="120" height="110" viewBox="0 0 120 110" aria-hidden="true">
+    <g class="steam"><path d="M42 30 q-8 -10 0 -20"/><path d="M60 28 q-8 -10 0 -22"/><path d="M78 30 q-8 -10 0 -20"/></g>
+    <path d="M24 44h72v22a30 30 0 0 1-30 30h-12a30 30 0 0 1-30-30z" fill="#b8782f"/>
+    <path d="M96 52h6a10 10 0 0 1 0 22h-8" fill="none" stroke="#b8782f" stroke-width="7"/>
+    <path d="M60 60c10-14 24-12 24-12s0 16-14 20c-6 2-10 0-10-8z" fill="#6a994e"/>
+  </svg>
+  <h1>JMS TEA STALL</h1>
+  <p>Chai ki har chuski mein, bagan ki taazgi</p>
+  <div class="logins"><a class="lb" href="#customer-login">Customer Login</a><a class="lb" href="#owner-login">Owner Login</a></div>
+  <svg class="hills" viewBox="0 0 800 150" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="660" cy="46" r="26" fill="#f6e7a3"/>
+    <path d="M0 80C120 40 240 50 360 78s280 20 440-24V150H0z" fill="#9cc58a"/>
+    <path d="M0 105C140 70 260 84 400 104s280 8 400-18V150H0z" fill="#6a994e"/>
+    <path d="M0 128C160 104 300 112 440 128s240 4 360-12V150H0z" fill="#2f5d3a"/>
+  </svg>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Hamara Menu</h2>
+    <p class="sub">Garma-garam chai se mithai tak, sab kuch yahan.</p>
+    <div id="menu"></div>
+  </section>
+
+  <section>
+    <h2>Dukaan Live Dekhein</h2>
+    <p class="sub">Shop khuli hai ya nahi, 10 second mein khud dekh lein. Poora 1 minute dekhne ke liye login karein.</p>
+    <div class="cam">
+      <div class="screen" id="screen">
+        <span class="live" id="live">LIVE</span>
+        <p id="msg" style="padding:0 20px">Camera abhi band hai. Neeche button dabayein.</p>
+      </div>
+      <div class="bar">
+        <div id="cam-tabs" style="width:100%"></div>
+        <button id="cam-guest" type="button">Shop khuli hai? 10 second dekhein</button>
+        <button id="cam-full" type="button" style="display:none">Camera dekhein (1 minute)</button>
+        <span id="cam-t" role="status"></span>
+        <div id="cam-login" style="display:none;width:100%">
+          <p class="note">Poora 1 minute dekhne ke liye yahin login karein (naye customer ke liye naam bhi likhein).</p>
+          <input class="cin" id="cam-name" placeholder="Naam (naye customer ke liye)" aria-label="Naam">
+          <input class="cin" id="cam-phone" type="tel" inputmode="numeric" placeholder="Phone number" aria-label="Phone number">
+          <input class="cin" id="cam-pin" type="password" inputmode="numeric" maxlength="4" placeholder="4 ank ka PIN" aria-label="4 ank ka PIN">
+          <div class="msg" id="cam-msg" role="alert"></div>
+          <button id="cam-go" type="button">Login karke dekhein</button>
+        </div>
+        <span id="note"></span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Milne Aayein</h2>
+    <div class="info">
+      <div><h3>Samay</h3><p>Subah 6:00 se raat 10:00 tak</p></div>
+      <div><h3>Pata</h3><p>JMS Tea Stall, apna pata yahan likhein</p></div>
+      <div><h3>Phone / WhatsApp</h3><p>Apna number yahan likhein</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>© JMS Tea Stall. Chai pe charcha, prakriti ke saath.</footer>
+
+<div class="view" id="v-customer-login">
+  <a class="back" href="#">← Home</a>
+  <h2>Customer Login</h2>
+  <label for="c-name">Naam (sirf pehli baar)</label><input id="c-name" autocomplete="name">
+  <label for="c-phone">Phone number</label><input id="c-phone" type="tel" inputmode="numeric" autocomplete="tel">
+  <label for="c-pin">4 ank ka PIN</label><input id="c-pin" type="password" inputmode="numeric" maxlength="4">
+  <div class="msg" id="c-msg" role="alert"></div>
+  <button id="c-go" type="button">Login / Register</button>
+  <p class="note">Naya number daalenge to account ban jayega.</p>
+</div>
+
+<div class="view" id="v-customer">
+  <a class="back" href="#">← Home</a>
+  <h2 id="cu-hi"></h2>
+  <a class="ob" href="#order">Naya Order Karein</a>
+  <div class="box"><b>Aapke bills</b><div id="cu-bills"></div></div>
+  <button id="cu-out" type="button">Logout</button>
+</div>
+
+<div class="view" id="v-order">
+  <a class="back" href="#customer">← Wapas</a>
+  <h2>Order Karein</h2>
+  <p class="note">Items chunein, phir WhatsApp par order bhejein. Message seedha dukaan ke owner ko jayega.</p>
+  <div class="box" id="or-rows"></div>
+  <label for="or-note">Koi note (jaise: kam cheeni, table number)</label><input id="or-note" maxlength="120">
+  <a id="or-send" class="ob" target="_blank" rel="noopener" aria-disabled="true">WhatsApp par order bhejein</a>
+  <p class="note">WhatsApp khulega, wahan Send dabana zaruri hai.</p>
+</div>
+
+<div class="view" id="v-pay">
+  <a class="back" href="#customer" id="pay-back">← Wapas</a>
+  <h2>Payment (UPI)</h2>
+  <div class="box">
+    <div>Bill: <b id="p-bill"></b></div>
+    <label for="p-tip">Tip (apni marzi se, ₹)</label>
+    <div id="p-quick"></div>
+    <input id="p-tip" type="number" min="0" inputmode="numeric" placeholder="Tip likhein, jaise 15">
+  </div>
+  <div class="total" id="p-total"></div>
+  <div id="p-qr" style="background:#fff;padding:12px;display:none;border-radius:12px"></div>
+  <p class="note" id="p-note"></p>
+  <div id="p-apps" style="display:none">
+    <p class="note">Seedha app mein payment karein:</p>
+    <a class="ob" id="p-open" target="_blank" rel="noopener">Koi bhi UPI app</a>
+    <a class="ob" id="p-pp" target="_blank" rel="noopener">PhonePe</a>
+    <a class="ob" id="p-gp" target="_blank" rel="noopener">Google Pay</a>
+    <a class="ob" id="p-pt" target="_blank" rel="noopener">Paytm</a>
+    <button id="p-copy" type="button" class="sm">UPI ID copy karein</button> <span id="p-copied" class="note"></span>
+    <p class="note">Agar app na khule: QR ka screenshot lekar UPI app mein Scan, phir Gallery se chunein. Ya UPI ID copy karke app mein paste karein.</p>
+  </div>
+</div>
+
+<div class="view" id="v-owner-login">
+  <a class="back" href="#">← Home</a>
+  <h2 id="o-title">Owner Login</h2>
+  <label for="o-pin">PIN (4 se 8 ank)</label><input id="o-pin" type="password" inputmode="numeric" maxlength="8">
+  <div id="o-pin2w"><label for="o-pin2">PIN dobara likhein</label><input id="o-pin2" type="password" inputmode="numeric" maxlength="8"></div>
+  <div class="msg" id="o-msg" role="alert"></div>
+  <button id="o-go" type="button">Aage badhein</button>
+</div>
+
+<div class="view" id="v-billing">
+  <a class="back" href="#">← Home</a>
+  <h2>Billing (Admin)</h2>
+  <div class="box"><b>Aaj ki bikri</b><div class="total" id="b-today"></div></div>
+  <div class="box">
+    <b>Naya Item Jodein</b>
+    <input id="i-name" maxlength="40" placeholder="Item ka naam" aria-label="Naye item ka naam">
+    <input id="i-rate" type="number" min="0" placeholder="Rate ₹ (zaruri nahi)" aria-label="Naye item ka rate">
+    <div class="msg ok" id="i-msg" role="status"></div>
+    <button id="i-add" type="button">Item jodein</button>
+    <div id="i-list"></div>
+  </div>
+  <div class="box" id="b-form">
+    <b id="b-title">Naya Bill</b>
+    <input id="b-name" placeholder="Customer ka naam (zaruri nahi)" aria-label="Customer ka naam">
+    <input id="b-phone" type="tel" placeholder="Phone (zaruri nahi)" aria-label="Customer phone">
+    <div id="b-rows"></div>
+    <div class="total" id="b-total"></div>
+    <div class="msg ok" id="b-msg" role="status"></div>
+    <button id="b-save" type="button">Bill save karein</button> <button id="b-cancel" type="button" class="dng" style="display:none">Edit rehne dein</button>
+  </div>
+  <div class="box"><b>Pichhle bills</b><div id="b-hist"></div></div>
+  <button id="b-out" type="button">Owner Logout</button>
+  <p class="note">Bills aur rate sirf isi phone/browser mein save hote hain.</p>
+</div>
+
+<script>
+// Agar aapke paas camera ka live stream link (YouTube Live / IP camera embed) hai, to yahan paste karein.
+var STREAM_URL = "";
+
+(function(){
+var S=function(x){return '<svg viewBox="0 0 100 80" aria-hidden="true">'+x+'</svg>'};
+var steam='<g fill="none" stroke="#8a9a80" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M40 22q-5-6 0-12"/><path d="M52 22q-5-6 0-12"/><path d="M64 22q-5-6 0-12"/></g>';
+var plate='<ellipse cx="50" cy="62" rx="40" ry="10" fill="#e9e4d3" stroke="#c9c1a6"/>';
+var cup=function(c,x){return S(steam+'<ellipse cx="49" cy="70" rx="34" ry="6" fill="#e9e4d3"/><path d="M26 36h46v12a20 20 0 0 1-20 20h-6a20 20 0 0 1-20-20z" fill="#f7f4ea" stroke="#c9c1a6" stroke-width="2"/><path d="M72 40h4a8 8 0 0 1 0 16h-6" fill="none" stroke="#c9c1a6" stroke-width="5"/><ellipse cx="49" cy="37" rx="22" ry="4" fill="'+c+'"/>'+(x||''))};
+var kul=S(steam+'<ellipse cx="49" cy="70" rx="30" ry="5" fill="#e9e4d3"/><path d="M28 34h42l-6 36H34z" fill="#b5683a"/><ellipse cx="49" cy="34" rx="21" ry="4" fill="#6b3318"/>');
+var lem='<circle cx="78" cy="30" r="9" fill="#f5d142" stroke="#d9a81c"/><path d="M78 22v16M70 30h16" stroke="#fff3a0"/>';
+var poha=S(plate+'<path d="M20 58q6-26 30-26t30 26z" fill="#f2cf3a"/><circle cx="38" cy="46" r="2.5" fill="#3f8a3f"/><circle cx="55" cy="40" r="2.5" fill="#3f8a3f"/><circle cx="64" cy="52" r="2.5" fill="#d9532a"/><circle cx="45" cy="53" r="2" fill="#7a4a1a"/>');
+var sam=S(plate+'<path d="M50 14L84 58H16z" fill="#d9952f" stroke="#a96a17" stroke-width="2"/><path d="M30 44q20 8 40 0" stroke="#a96a17" fill="none" stroke-width="2"/>');
+var bha=S(plate+'<circle cx="32" cy="50" r="13" fill="#c9852a"/><circle cx="56" cy="46" r="15" fill="#d9952f"/><circle cx="72" cy="56" r="10" fill="#c9852a"/><path d="M50 40l6 4M28 46l5 3" stroke="#8a5414" stroke-width="2"/>');
+var bon=S(plate+'<circle cx="36" cy="46" r="17" fill="#e0a43a"/><circle cx="64" cy="48" r="17" fill="#d9952f"/><circle cx="30" cy="40" r="4" fill="#f3c96a"/><circle cx="58" cy="42" r="4" fill="#f3c96a"/>');
+var sal=S(plate+'<g stroke="#e08a2c" stroke-width="5" stroke-linecap="round"><path d="M24 54l32-28"/><path d="M34 58l32-28"/><path d="M46 58l32-28"/><path d="M30 48l22-20"/><path d="M58 56l22-18"/></g>');
+var mag=S(steam+'<path d="M14 42h72a36 30 0 0 1-72 0z" fill="#d94a3a"/><path d="M20 42q8-12 15 0t15 0 15 0 15 0" fill="none" stroke="#f2c94c" stroke-width="5" stroke-linecap="round"/><path d="M24 34q8-10 15 0t15 0 15 0" fill="none" stroke="#f6d96b" stroke-width="5" stroke-linecap="round"/>');
+var guj=S(plate+'<path d="M12 58A38 38 0 0 1 88 58z" fill="#e0a43a" stroke="#a96a17" stroke-width="2"/><path d="M12 58A38 38 0 0 1 88 58" fill="none" stroke="#fff0c2" stroke-width="3" stroke-dasharray="3 4"/>');
+var bal=S(plate+'<ellipse cx="34" cy="52" rx="20" ry="12" fill="#c98a3a"/><ellipse cx="34" cy="49" rx="14" ry="6" fill="#fff6e0"/><ellipse cx="68" cy="46" rx="20" ry="12" fill="#c98a3a"/><ellipse cx="68" cy="43" rx="14" ry="6" fill="#fff6e0"/>');
+var lon=S(plate+'<g transform="rotate(-16 50 46)"><rect x="18" y="34" width="64" height="24" rx="12" fill="#d9952f" stroke="#a96a17" stroke-width="2"/><path d="M26 46h48" stroke="#a96a17" stroke-dasharray="4 4"/></g><circle cx="50" cy="40" r="4" fill="#5a2e12"/>');
+var son=S('<rect x="22" y="40" width="26" height="22" fill="#f1cf8a" stroke="#c99a3e"/><rect x="50" y="40" width="26" height="22" fill="#f4d79a" stroke="#c99a3e"/><rect x="36" y="18" width="28" height="22" fill="#f7e0ae" stroke="#c99a3e"/><path d="M26 48h18M54 48h18M40 26h20" stroke="#d9b36a"/>');
+var ros=S('<path d="M16 46h68a34 24 0 0 1-68 0z" fill="#cfa86a"/><ellipse cx="50" cy="46" rx="34" ry="6" fill="#f2d79a"/><circle cx="34" cy="38" r="12" fill="#fffdf6" stroke="#e3dcc4"/><circle cx="64" cy="38" r="12" fill="#fffdf6" stroke="#e3dcc4"/><circle cx="49" cy="28" r="12" fill="#fffdf6" stroke="#e3dcc4"/>');
+var cold=S('<rect x="12" y="30" width="16" height="40" rx="3" fill="#f08a1c"/><rect x="72" y="30" width="16" height="40" rx="3" fill="#2a7fc4"/><path d="M44 8h12v10l8 10v42a4 4 0 0 1-4 4H40a4 4 0 0 1-4-4V28l8-10z" fill="#c8302a"/><rect x="44" y="6" width="12" height="6" fill="#444"/><rect x="36" y="38" width="28" height="18" fill="#fff"/>');
+var pan=S('<path d="M28 10h44l4 62H24z" fill="#2f7d4a" stroke="#18331f" stroke-width="2"/><path d="M28 10h44" stroke="#18331f" stroke-dasharray="3 3" stroke-width="3"/><circle cx="50" cy="42" r="13" fill="#f5e08a"/><path d="M43 42q7-11 14 0q-7 11-14 0z" fill="#2f7d4a"/>');
+var hal=S('<path d="M26 10h48l4 62H22z" fill="#d4251f" stroke="#7a120e" stroke-width="2"/><rect x="32" y="24" width="36" height="24" rx="4" fill="#ffd83a"/><text x="50" y="43" text-anchor="middle" font-size="16" font-weight="800" fill="#7a120e" font-family="sans-serif">H</text><path d="M32 56q6-5 12 0t12 0 12 0" fill="none" stroke="#ffd83a" stroke-width="3"/>');
+var G=[['Hot Drinks',[['Adrak Tea',cup('#c98a4b')],['Black Tea',cup('#7a3b1d')],['Kulhad Tea',kul],['Lemon Tea',cup('#e0a830',lem)],['Coffee',cup('#8a5a36')],['Black Coffee',cup('#2a1a12')]]],
+['Nashta (Breakfast)',[['Poha',poha],['Samosa',sam],['Bhaji Bada',bha],['Aloo Bonda',bon],['Saloni',sal],['Maggi',mag]]],
+['Mithai (Sweets)',[['Gujiya',guj],['Balushahi',bal],['Long Lata',lon],['Sonpapdi',son],['Rosogolla',ros]]],
+['Cold Drinks',[['Cold Drinks',cold]]],['Pan Masala',[['Pan Masala',pan]]],["Haldiram's",[["Haldiram's",hal]]]];
+var h='';G.forEach(function(g){h+='<h3 class="grp">'+g[0]+'</h3><div class="grid">';g[1].forEach(function(i){h+='<div class="item">'+i[1]+'<b>'+i[0]+'</b></div>'});h+='</div>'});
+document.getElementById('menu').innerHTML=h;
+})();
+
+var screenEl=document.getElementById('screen'),msg=document.getElementById('msg'),
+    live=document.getElementById('live'),btn=document.createElement('button'),note=document.getElementById('note');
+
+btn.addEventListener('click',function(){
+  if(STREAM_URL){
+    var f=document.createElement('iframe');
+    f.src=STREAM_URL;f.allow='autoplay; fullscreen';f.title='JMS Tea Stall live camera';
+    screenEl.appendChild(f);msg.style.display='none';live.classList.add('on');btn.style.display='none';
+    return;
+  }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    msg.textContent='Is device par camera support nahi hai.';return;
+  }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(function(s){
+    var v=document.createElement('video');
+    v.autoplay=true;v.muted=true;v.playsInline=true;v.srcObject=s;
+    screenEl.appendChild(v);msg.style.display='none';live.classList.add('on');
+    btn.style.display='none';
+    note.textContent='Yeh is device ka camera dikha raha hai (test mode).';
+  }).catch(function(){
+    msg.textContent='Camera ki permission nahi mili. Browser mein camera allow karein.';
+  });
+});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+var NAMES=['Adrak Tea','Black Tea','Kulhad Tea','Lemon Tea','Coffee','Black Coffee','Poha','Samosa','Bhaji Bada','Aloo Bonda','Saloni','Maggi','Gujiya','Balushahi','Long Lata','Sonpapdi','Rosogolla','Cold Drinks','Pan Masala',"Haldiram's"];
+var mem={},owner=false,cust=null,qty={};var editId=null,editRates={};
+function rate(n){var rt=ls('jms_rates')||{};return (editId&&editRates[n]!==undefined)?editRates[n]:(rt[n]||0)}var BASE=NAMES.slice();NAMES=BASE.concat(ls('jms_items')||[]);
+function ls(k,v){try{if(v===undefined){var r=localStorage.getItem(k);return r?JSON.parse(r):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){if(v===undefined)return mem[k]||null;mem[k]=v}}
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+async function hs(s){try{var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('jms:'+s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}catch(e){return 'p:'+s}}
+var home=[document.querySelector('.hero'),document.querySelector('main.wrap'),document.querySelector('footer')];
+var V=['customer-login','customer','owner-login','billing','order','pay'];
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+function route(){
+ var r=location.hash.slice(1);if(V.indexOf(r)<0)r='';
+ if(r==='billing'&&!owner)r='owner-login';
+ if((r==='customer'||r==='order')&&!cust)r='customer-login';
+ if(r==='pay'&&!cust&&!owner)r='customer-login';
+ home.forEach(function(e){e.style.display=r?'none':''});
+ V.forEach(function(id){$('v-'+id).classList.toggle('on',id===r)});
+ if(r==='owner-login'){var has=ls('jms_owner');$('o-title').textContent=has?'Owner Login':'Owner PIN set karein (pehli baar)';$('o-pin2w').style.display=has?'none':''}
+ if(r==='billing')drawBilling();
+ if(r==='customer')drawCustomer();
+ if(r==='order')drawOrder();
+ if(r==='pay')drawPay();
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+function sum(b){return b.items.map(function(i){return i.n+' ×'+i.q}).join(', ')}
+function listBills(box,arr,max){box.textContent='';if(!arr.length){box.appendChild(el('p','note','Abhi koi bill nahi.'));return}
+ arr.slice(0,max).forEach(function(b){var d=el('div','bill');d.appendChild(el('b','','₹'+b.total+(b.name?' · '+b.name:'')));d.appendChild(el('small','',new Date(b.t).toLocaleString()));d.appendChild(el('small','',sum(b)));if(box.id==='cu-bills'){var pb=el('a','ob','Payment karein');pb.href='#pay';pb.onclick=function(){payBill=b;payFrom='customer'};d.appendChild(pb)}box.appendChild(d)})}
+function tot(){var t=0;NAMES.forEach(function(n){t+=rate(n)*(qty[n]||0)});$('b-total').textContent='Total: ₹'+t}
+function drawBilling(){
+ var rates=ls('jms_rates')||{},box=$('b-rows');box.textContent='';
+ NAMES.forEach(function(n){var r=el('div','row');r.appendChild(el('span','',n));
+  var inp=el('input');inp.type='number';inp.min='0';inp.placeholder='Rate ₹';inp.value=rate(n)||'';inp.setAttribute('aria-label',n+' ka rate');
+  inp.oninput=function(){if(editId){editRates[n]=+inp.value||0}else{var rt=ls('jms_rates')||{};rt[n]=+inp.value||0;ls('jms_rates',rt)}tot()};
+  var q=el('div','qty'),mi=el('button','','−'),c=el('span','',String(qty[n]||0)),pl=el('button','','+');
+  mi.type=pl.type='button';mi.setAttribute('aria-label',n+' kam karein');pl.setAttribute('aria-label',n+' badhayein');
+  mi.onclick=function(){qty[n]=Math.max(0,(qty[n]||0)-1);c.textContent=qty[n];tot()};
+  pl.onclick=function(){qty[n]=(qty[n]||0)+1;c.textContent=qty[n];tot()};
+  q.appendChild(mi);q.appendChild(c);q.appendChild(pl);r.appendChild(inp);r.appendChild(q);box.appendChild(r)});
+ tot();
+ var all=ls('jms_bills')||[],today=0,ds=new Date().toDateString();
+ all.forEach(function(b){if(new Date(b.t).toDateString()===ds)today+=b.total});
+ $('b-today').textContent='₹'+today;
+ drawHist(all);drawItems();editUI();
+}
+$('b-save').onclick=function(){
+ var rt=ls('jms_rates')||{},items=[],t=0,m=$('b-msg');
+ NAMES.forEach(function(n){if(qty[n]){t+=rate(n)*qty[n];items.push({n:n,r:rate(n),q:qty[n]})}});
+ if(!items.length){m.className='msg';m.textContent='Pehle koi item chunein.';return}
+ var b={id:Date.now(),t:new Date().toISOString(),name:$('b-name').value.trim(),phone:$('b-phone').value.replace(/\D/g,''),items:items,total:t};
+ var all=ls('jms_bills')||[];if(editId){var ix=all.findIndex(function(x){return x.id===editId});if(ix>=0){b.id=editId;b.t=all[ix].t;all[ix]=b}else all.unshift(b)}else all.unshift(b);ls('jms_bills',all);var was=editId;editId=null;editRates={};NAMES=BASE.concat(ls('jms_items')||[]);
+ qty={};$('b-name').value='';$('b-phone').value='';
+ drawBilling();m.className='msg ok';m.textContent=(was?'Bill update ho gaya: ₹':'Bill save ho gaya: ₹')+t+(was?'':'. Ab naya bill bana sakte ho.');
+};
+function drawCustomMenu(){
+ var old=$('menu-custom');if(old)old.remove();
+ var its=ls('jms_items')||[];if(!its.length)return;
+ var w=el('div');w.id='menu-custom';w.appendChild(el('h3','grp','Naye Items'));
+ var g=el('div','grid');
+ its.forEach(function(n){var d=el('div','item');d.innerHTML='<svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="50" cy="62" rx="40" ry="10" fill="#e9e4d3" stroke="#c9c1a6"/><circle cx="50" cy="44" r="20" fill="#6a994e"/><path d="M50 26q14 4 14 18-14 0-14-18z" fill="#cfe8b0"/></svg>';d.appendChild(el('b','',n));g.appendChild(d)});
+ w.appendChild(g);$('menu').appendChild(w);
+}
+function drawItems(){
+ var box=$('i-list');box.textContent='';var its=ls('jms_items')||[];
+ if(!its.length){box.appendChild(el('p','note','Abhi koi naya item nahi jodha.'));return}
+ its.forEach(function(n){var r=el('div','row');r.appendChild(el('span','',n));var b=el('button','','Hatayein');b.type='button';b.setAttribute('aria-label',n+' hatayein');
+  b.onclick=function(){var a=(ls('jms_items')||[]).filter(function(x){return x!==n});ls('jms_items',a);NAMES=BASE.concat(a);delete qty[n];drawBilling();drawCustomMenu()};
+  r.appendChild(b);box.appendChild(r)});
+}
+$('i-add').onclick=function(){
+ var n=$('i-name').value.trim(),m=$('i-msg'),rate=+$('i-rate').value||0;
+ if(!n){m.className='msg';m.textContent='Item ka naam likhein.';return}
+ if(NAMES.some(function(x){return x.toLowerCase()===n.toLowerCase()})){m.className='msg';m.textContent='Ye item pehle se hai.';return}
+ var a=ls('jms_items')||[];a.push(n);ls('jms_items',a);NAMES=BASE.concat(a);
+ if(rate){var rt=ls('jms_rates')||{};rt[n]=rate;ls('jms_rates',rt)}
+ $('i-name').value='';$('i-rate').value='';drawBilling();drawCustomMenu();
+ m.className='msg ok';m.textContent=n+' jud gaya.';
+};
+drawCustomMenu();
+function editUI(){var e=!!editId;$('b-title').textContent=e?'Bill edit ho raha hai (item jodein ya hatayein)':'Naya Bill';$('b-save').textContent=e?'Bill update karein':'Bill save karein';$('b-cancel').style.display=e?'':'none'}
+function drawHist(all){
+ var box=$('b-hist');box.textContent='';if(!all.length){box.appendChild(el('p','note','Abhi koi bill nahi.'));return}
+ all.slice(0,30).forEach(function(b){var d=el('div','bill');
+  d.appendChild(el('b','','₹'+b.total+(b.name?' · '+b.name:'')));d.appendChild(el('small','',new Date(b.t).toLocaleString()));d.appendChild(el('small','',sum(b)));
+  var eb=el('button','sm','Edit / Item jodein'),db=el('button','sm dng','Bill delete');eb.type=db.type='button';db.style.marginLeft='8px';
+  eb.onclick=function(){startEdit(b.id)};
+  db.onclick=function(){if(db.dataset.sure){ls('jms_bills',(ls('jms_bills')||[]).filter(function(x){return x.id!==b.id}));if(editId===b.id){cancelEdit()}else{drawBilling()}}else{db.dataset.sure='1';db.textContent='Pakka delete?'}};
+  var pb=el('button','sm','Payment QR');pb.type='button';pb.style.marginLeft='8px';pb.onclick=function(){payBill=b;payFrom='billing';location.hash='pay'};d.appendChild(eb);d.appendChild(pb);d.appendChild(db);box.appendChild(d)})
+}
+function startEdit(id){
+ var b=(ls('jms_bills')||[]).find(function(x){return x.id===id});if(!b)return;
+ editId=id;editRates={};qty={};
+ b.items.forEach(function(i){qty[i.n]=i.q;editRates[i.n]=i.r;if(NAMES.indexOf(i.n)<0)NAMES.push(i.n)});
+ $('b-name').value=b.name||'';$('b-phone').value=b.phone||'';$('b-msg').textContent='';
+ drawBilling();$('b-form').scrollIntoView();
+}
+function cancelEdit(){editId=null;editRates={};qty={};NAMES=BASE.concat(ls('jms_items')||[]);$('b-name').value='';$('b-phone').value='';$('b-msg').textContent='';drawBilling()}
+var payBill=null,payFrom='customer',tip=0,UPI_DEFAULT='Q041479921@ybl';
+function upiId(){return UPI_DEFAULT}
+function drawPay(){
+ if(!payBill){location.hash=owner?'billing':'customer';return}
+ $('pay-back').href=payFrom==='billing'?'#billing':'#customer';
+ $('p-bill').textContent='₹'+payBill.total;
+ var q=$('p-quick');q.textContent='';
+ [0,10,20,50].forEach(function(v){var b=el('button','sm',v?'₹'+v:'Tip nahi');b.type='button';b.onclick=function(){tip=v;$('p-tip').value=v||'';drawQR()};q.appendChild(b);q.appendChild(document.createTextNode(' '))});
+ tip=0;$('p-tip').value='';
+ drawQR();
+}
+function drawQR(){
+ var t=payBill.total+tip;$('p-total').textContent='Total payment: ₹'+t+(tip?' (tip ₹'+tip+' sahit)':'');
+ var box=$('p-qr'),id=upiId(),a=$('p-apps');box.textContent='';
+ if(!id){box.style.display='none';a.style.display='none';$('p-note').textContent='Abhi QR taiyar nahi hai. Dukaan par payment karein.';return}
+ var url='upi://pay?pa='+encodeURIComponent(id)+'&pn='+encodeURIComponent('JMS Tea Stall')+'&am='+t+'&cu=INR&tn='+encodeURIComponent('JMS Tea Stall bill');
+ box.style.display='inline-block';a.style.display='';var qs=url.slice(6);$('p-open').href=url;$('p-pp').href='phonepe://'+qs;$('p-gp').href='gpay://upi/'+qs;$('p-pt').href='paytmmp://'+qs;
+ try{new QRCode(box,{text:url,width:220,height:220})}catch(e){box.textContent='QR nahi ban paya.'}
+ $('p-note').textContent='Kisi bhi UPI app se QR scan karein. Amount apne aap bhar jayega.';
+}
+$('p-copy').onclick=function(){
+ var t=upiId(),m=$('p-copied');
+ function ok(){m.textContent='Copy ho gaya: '+t}
+ function fb(){var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');ok()}catch(e){m.textContent='UPI ID: '+t}i.remove()}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+};
+$('p-tip').oninput=function(){tip=Math.max(0,Math.round(+this.value||0));drawQR()};
+$('b-cancel').onclick=cancelEdit;
+$('b-out').onclick=function(){owner=false;location.hash=''};
+$('o-go').onclick=async function(){
+ var p=$('o-pin').value.trim(),m=$('o-msg'),has=ls('jms_owner');
+ if(!/^\d{4,8}$/.test(p)){m.textContent='PIN 4 se 8 ank ka hona chahiye.';return}
+ if(!has){if(p!==$('o-pin2').value.trim()){m.textContent='Dono PIN same hone chahiye.';return}ls('jms_owner',await hs(p))}
+ else if(await hs(p)!==has){m.textContent='Galat PIN.';return}
+ owner=true;$('o-pin').value='';$('o-pin2').value='';m.textContent='';go('billing');
+};
+$('c-go').onclick=async function(){
+ var n=$('c-name').value.trim(),ph=$('c-phone').value.replace(/\D/g,''),p=$('c-pin').value.trim(),m=$('c-msg');
+ if(ph.length<10||!/^\d{4}$/.test(p)){m.textContent='10 ank ka phone aur 4 ank ka PIN daalein.';return}
+ var cs=ls('jms_cust')||{},h=await hs(p);
+ if(cs[ph]){if(cs[ph].h!==h){m.textContent='Galat PIN.';return}}
+ else{if(!n){m.textContent='Naye customer ke liye naam bhi likhein.';return}cs[ph]={n:n,h:h};ls('jms_cust',cs)}
+ cust=ph;$('c-pin').value='';m.textContent='';go('customer');
+};
+function drawCustomer(){
+ var cs=ls('jms_cust')||{};
+ $('cu-hi').textContent='Namaste, '+((cs[cust]&&cs[cust].n)||'')+'!';
+ listBills($('cu-bills'),(ls('jms_bills')||[]).filter(function(b){return b.phone===cust}),20);
+}
+var WA='917024899669',oq={};
+function orderMsg(){
+ var cs=ls('jms_cust')||{},nm=(cs[cust]&&cs[cust].n)||'',lines=[];
+ NAMES.forEach(function(n){if(oq[n])lines.push('- '+n+' x'+oq[n])});
+ if(!lines.length)return '';
+ var note=$('or-note').value.trim();
+ return 'Naya order - JMS Tea Stall\nNaam: '+nm+'\nPhone: '+cust+'\n\n'+lines.join('\n')+(note?'\n\nNote: '+note:'');
+}
+function syncOrder(){
+ var m=orderMsg(),a=$('or-send');
+ if(m){a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);a.removeAttribute('aria-disabled');a.style.opacity=''}
+ else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.style.opacity='.5'}
+}
+function drawOrder(){
+ var box=$('or-rows');box.textContent='';
+ NAMES.forEach(function(n){
+  var r=el('div','orow');r.appendChild(el('span','',n));
+  var q=el('div','qty'),mi=el('button','','−'),c=el('span','',String(oq[n]||0)),pl=el('button','','+');
+  mi.type=pl.type='button';mi.setAttribute('aria-label',n+' kam karein');pl.setAttribute('aria-label',n+' badhayein');
+  mi.onclick=function(){oq[n]=Math.max(0,(oq[n]||0)-1);c.textContent=oq[n];syncOrder()};
+  pl.onclick=function(){oq[n]=(oq[n]||0)+1;c.textContent=oq[n];syncOrder()};
+  q.appendChild(mi);q.appendChild(c);q.appendChild(pl);r.appendChild(q);box.appendChild(r);
+ });
+ syncOrder();
+}
+$('or-note').oninput=syncOrder;
+$('or-send').onclick=function(e){if(!$('or-send').getAttribute('href'))e.preventDefault()};
+var CAMS=[{n:'Camera 1',u:''},{n:'Camera 2',u:''}],sel=0,camGranted=false,tmr=null,fr=null,running=false;
+function camOk(){var u=CAMS[sel].u;return typeof u==='string'&&u.indexOf('https://')===0}
+function camShow(on){
+ var s=$('screen');if(fr){fr.remove();fr=null}
+ if(on&&camOk()){fr=document.createElement('iframe');fr.src=CAMS[sel].u;fr.allow='autoplay; fullscreen';fr.title=CAMS[sel].n;s.appendChild(fr)}
+ $('live').classList.toggle('on',!!on&&camOk());
+ $('msg').style.display=(on&&camOk())?'none':'';
+ $('msg').textContent=on?'Is camera ka stream abhi jora nahi gaya.':'Camera abhi band hai. Neeche button dabayein.';
+}
+function camRun(sec,after){
+ clearInterval(tmr);var left=sec;running=true;camShow(true);
+ $('cam-t').textContent=left+' second bache';
+ tmr=setInterval(function(){left--;
+  if(left<=0){clearInterval(tmr);running=false;camShow(false);$('msg').textContent='Samay poora hua.';$('cam-t').textContent='';after()}
+  else{$('cam-t').textContent=left+' second bache'}},1000);
+}
+function drawTabs(){var t=$('cam-tabs');t.textContent='';
+ CAMS.forEach(function(c,i){var b=el('button','sm',c.n);b.type='button';b.setAttribute('aria-pressed',i===sel?'true':'false');
+  if(i!==sel)b.style.opacity='.6';
+  b.onclick=function(){sel=i;drawTabs();if(running)camShow(true)};t.appendChild(b);t.appendChild(document.createTextNode(' '))})}
+drawTabs();
+function showLogin(){if(!camGranted)$('cam-login').style.display=''}
+async function tryLogin(n,ph,p){
+ if(ph.length<10||!/^\d{4}$/.test(p))return '10 ank ka phone aur 4 ank ka PIN daalein.';
+ var cs=ls('jms_cust')||{},h=await hs(p);
+ if(cs[ph]){if(cs[ph].h!==h)return 'Galat PIN.'}
+ else{if(!n)return 'Naye customer ke liye naam bhi likhein.';cs[ph]={n:n,h:h};ls('jms_cust',cs)}
+ cust=ph;return '';
+}
+$('cam-guest').onclick=function(){
+ var last=+(ls('jms_guest')||0);
+ if(Date.now()-last<300000){$('cam-t').textContent='Free 10 second abhi use ho chuke hain. Login karke dekhein.';showLogin();return}
+ ls('jms_guest',Date.now());
+ camRun(10,function(){$('cam-t').textContent='Poora dekhne ke liye login karein.';showLogin()});
+};
+$('cam-go').onclick=async function(){
+ var m=$('cam-msg'),err=await tryLogin($('cam-name').value.trim(),$('cam-phone').value.replace(/\D/g,''),$('cam-pin').value.trim());
+ if(err){m.textContent=err;return}
+ m.textContent='';$('cam-pin').value='';$('cam-login').style.display='none';
+ camGranted=true;$('cam-full').style.display='';$('cam-t').textContent='Login ho gaya. Ab 1 minute camera dekh sakte hain.';
+};
+$('cam-full').onclick=function(){
+ camGranted=false;$('cam-full').style.display='none';
+ camRun(60,function(){$('cam-t').textContent='1 minute poora hua. Dobara dekhne ke liye phir login karein.';showLogin()});
+};
+$('cu-out').onclick=function(){cust=null;oq={};location.hash=''};
+route();
+})();
+</script>
+</body>
+</html>
